@@ -15,6 +15,17 @@ import { createInterface } from "node:readline";
 const URL_ = process.env.IDENTITYOS_MCP_URL || "https://identityos.xyz/mcp";
 const KEY = process.env.IDENTITYOS_API_KEY || "";
 const VERSION = "0.1.0";
+/** A reply that has not come in this long is given up, so one hung request never blocks the ones queued behind it. */
+const TIMEOUT_MS = Number(process.env.IDENTITYOS_TIMEOUT_MS) || 60_000;
+
+// The key is only ever sent over HTTPS (plain http is allowed to this machine, for local testing).
+let target;
+try { target = new URL(URL_); } catch { target = null; }
+const local = target && /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(target.hostname);
+if (!target || !(target.protocol === "https:" || (target.protocol === "http:" && local))) {
+  process.stderr.write(`identityos-mcp: IDENTITYOS_MCP_URL must be an https:// address (got ${URL_}).\n`);
+  process.exit(1);
+}
 
 const out = (msg) => process.stdout.write(JSON.stringify(msg) + "\n");
 const fail = (id, message) => out({ jsonrpc: "2.0", id, error: { code: -32603, message } });
@@ -32,12 +43,19 @@ async function forward(msg) {
         ...(KEY ? { authorization: `Bearer ${KEY}` } : {}),
       },
       body: JSON.stringify(msg),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (e) {
     for (const id of ids(msg)) fail(id, `Could not reach ${URL_}: ${e.message}`);
     return;
   }
-  const text = await res.text();
+  let text;
+  try {
+    text = await res.text();
+  } catch (e) {
+    for (const id of ids(msg)) fail(id, `identityOS did not finish answering: ${e.message}`);
+    return;
+  }
   if (!text.trim()) return; // notification accepted (202)
   if ((res.headers.get("content-type") || "").includes("text/event-stream")) {
     for (const line of text.split(/\r?\n/)) if (line.startsWith("data:")) { const d = line.slice(5).trim(); if (d) process.stdout.write(d + "\n"); }
