@@ -3,16 +3,16 @@
  * identityOS MCP: a stdio bridge to the hosted identityOS MCP server.
  *
  * Clients that only run local (stdio) MCP servers start this; it forwards each
- * JSON-RPC message to https://identityos.xyz/mcp (Streamable HTTP) and writes the
+ * JSON-RPC message to https://www.identityos.xyz/mcp (Streamable HTTP) and writes the
  * reply back. It contains no engine code: every reading is computed by the hosted
  * service. Zero dependencies.
  *
  *   IDENTITYOS_API_KEY   optional; raises your rate limit (free tier needs no key)
- *   IDENTITYOS_MCP_URL   optional; defaults to https://identityos.xyz/mcp
+ *   IDENTITYOS_MCP_URL   optional; defaults to https://www.identityos.xyz/mcp
  */
 import { createInterface } from "node:readline";
 
-const URL_ = process.env.IDENTITYOS_MCP_URL || "https://identityos.xyz/mcp";
+const URL_ = process.env.IDENTITYOS_MCP_URL || "https://www.identityos.xyz/mcp";
 const KEY = process.env.IDENTITYOS_API_KEY || "";
 const VERSION = "0.1.0";
 /** A reply that has not come in this long is given up, so one hung request never blocks the ones queued behind it. */

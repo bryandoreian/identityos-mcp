@@ -2,9 +2,9 @@
 
 Give any AI assistant the identityOS reading tools: **cardology** (birth cards, spreads, daily pulls, compatibility) and a free reading and daily for **astrology, Human Design, Gene Keys, numerology, polarity, elemental, feng shui, BaZi and dreams**, all on one server.
 
-- Hosted MCP server: `https://identityos.xyz/mcp` (Streamable HTTP, no key needed for the free tier)
-- Docs: https://identityos.xyz/docs
-- REST API and OpenAPI 3.1: https://identityos.xyz/docs/rest
+- Hosted MCP server: `https://www.identityos.xyz/mcp` (Streamable HTTP, no key needed for the free tier)
+- Docs: https://www.identityos.xyz/docs
+- REST API and OpenAPI 3.1: https://www.identityos.xyz/docs/rest
 
 All readings are computed by the hosted identityOS service. This repository is only a small, dependency-free bridge for clients that run local (stdio) MCP servers. It contains no engine code.
 
@@ -14,15 +14,15 @@ Most clients can use the hosted URL directly. No install needed.
 
 **Claude Code**
 ```bash
-claude mcp add --transport http identityos https://identityos.xyz/mcp
+claude mcp add --transport http identityos https://www.identityos.xyz/mcp
 ```
 
 **Cursor** (`~/.cursor/mcp.json`) / **Windsurf** (`serverUrl`) / **VS Code** (`.vscode/mcp.json`, `"type": "http"`)
 ```json
-{ "mcpServers": { "identityos": { "url": "https://identityos.xyz/mcp" } } }
+{ "mcpServers": { "identityos": { "url": "https://www.identityos.xyz/mcp" } } }
 ```
 
-**Claude and ChatGPT apps**: add a custom connector with the URL `https://identityos.xyz/mcp`.
+**Claude and ChatGPT apps**: add a custom connector with the URL `https://www.identityos.xyz/mcp`.
 
 **Clients that only run local servers**: use this package.
 ```json
@@ -37,7 +37,7 @@ claude mcp add --transport http identityos https://identityos.xyz/mcp
 }
 ```
 
-Setup for every client: https://identityos.xyz/docs/mcp
+Setup for every client: https://www.identityos.xyz/docs/mcp
 
 ## Tools
 
@@ -53,9 +53,9 @@ Setup for every client: https://identityos.xyz/docs/mcp
 | `<realm>_profile` | Everything the engine computes for one realm | Live, needs a plan |
 | `natal_chart`, `sky_now`, `astro_transits`, `hd_chart`, `hd_gate`, `hd_center`, `hd_transits`, `gene_keys_text`, `numerology_personal_year`, `feng_shui_kua`, `feng_shui_flying_stars`, `bazi_chart`, `bazi_luck_pillars`, `elemental_balance` | Deeper tools per realm | Planned |
 
-The reading and the daily of every realm are free. A `_profile` tool needs an API key whose plan includes that realm, or the identityOS Pass for all nine: https://identityos.xyz/docs/plans
+The reading and the daily of every realm are free. A `_profile` tool needs an API key whose plan includes that realm, or the identityOS Pass for all nine: https://www.identityos.xyz/docs/plans
 
-Every tool is read-only (`readOnlyHint: true`). Full reference: https://identityos.xyz/docs/tools
+Every tool is read-only (`readOnlyHint: true`). Full reference: https://www.identityos.xyz/docs/tools
 
 ## Keys and limits
 
@@ -63,14 +63,14 @@ No key: 20 calls per minute. A free key: 60. A standard key: 600. Send it as `Au
 
 ## Privacy
 
-Send only what a tool needs (a birth card needs month and day). The gateway does not log the inputs to a call. Readings are for reflection and entertainment, not medical, legal, financial or psychological advice. Privacy: https://identityos.xyz/privacy · Terms: https://identityos.xyz/terms
+Send only what a tool needs (a birth card needs month and day). The gateway does not log the inputs to a call. Readings are for reflection and entertainment, not medical, legal, financial or psychological advice. Privacy: https://www.identityos.xyz/privacy · Terms: https://www.identityos.xyz/terms
 
 ## Environment
 
 | Variable | Default | |
 |---|---|---|
 | `IDENTITYOS_API_KEY` | none | Optional; raises the rate limit |
-| `IDENTITYOS_MCP_URL` | `https://identityos.xyz/mcp` | Override for testing |
+| `IDENTITYOS_MCP_URL` | `https://www.identityos.xyz/mcp` | Override for testing |
 
 ## License
 
